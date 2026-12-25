@@ -1,0 +1,223 @@
+{
+  "crops": [
+    {
+      "english": "Wheat",
+      "telugu": "గోధుమలు",
+      "hindi": "गेहूं",
+      "scientific_name": "Triticum aestivum",
+      "category": "Cereal",
+      "forbidden_mistranslations_telugu": ["జొన్న", "సజ్జలు", "వరి"],
+      "usage_context": "Rabi cereal crop cultivated in northern, central and parts of peninsular India."
+    },
+    {
+      "english": "Sorghum",
+      "telugu": "జొన్న",
+      "hindi": "ज्वार",
+      "scientific_name": "Sorghum bicolor",
+      "category": "Millet / Cereal",
+      "forbidden_mistranslations_telugu": ["గోధుమలు", "మొక్కజొన్న"],
+      "usage_context": "Drought-tolerant coarse cereal for grain and green fodder in dryland Deccan."
+    },
+    {
+      "english": "Rice",
+      "telugu": "వరి",
+      "hindi": "धान / चावल",
+      "scientific_name": "Oryza sativa",
+      "category": "Cereal",
+      "forbidden_mistranslations_telugu": ["ధాన్యము", "పంట"],
+      "usage_context": "Staple food grain cultivated under standing water or direct seeded."
+    },
+    {
+      "english": "Banana",
+      "telugu": "అరటి",
+      "hindi": "केला",
+      "scientific_name": "Musa acuminata",
+      "category": "Horticultural Fruit",
+      "forbidden_mistranslations_telugu": ["బెల్లం", "మొలక"],
+      "usage_context": "Tropical perennial fruit crop requiring high water and zero frost."
+    },
+    {
+      "english": "Sugarcane",
+      "telugu": "చెరకు",
+      "hindi": "गन्ना",
+      "scientific_name": "Saccharum officinarum",
+      "category": "Commercial Cash Crop",
+      "forbidden_mistranslations_telugu": ["తీపి గడ్డి", "బెల్లం"],
+      "usage_context": "Heavy water-consuming perennial crop cultivated for sugar and jaggery."
+    },
+    {
+      "english": "Cotton",
+      "telugu": "పత్తి",
+      "hindi": "कपास",
+      "scientific_name": "Gossypium hirsutum",
+      "category": "Fiber / Cash Crop",
+      "forbidden_mistranslations_telugu": ["దూది పంట", "పట్టు"],
+      "usage_context": "Commercial fiber crop grown predominantly in deep black Vertisol soils."
+    },
+    {
+      "english": "Groundnut",
+      "telugu": "వేరుశెనగ",
+      "hindi": "मूंगफली",
+      "scientific_name": "Arachis hypogaea",
+      "category": "Oilseed / Legume",
+      "forbidden_mistranslations_telugu": ["శనగ", "కంది"],
+      "usage_context": "Major oilseed crop producing underground pods in light sandy loams."
+    },
+    {
+      "english": "Chickpea",
+      "telugu": "శనగ",
+      "hindi": "चना",
+      "scientific_name": "Cicer arietinum",
+      "category": "Pulse",
+      "forbidden_mistranslations_telugu": ["కందులు", "వేరుశెనగ"],
+      "usage_context": "Major Rabi pulse cultivated on conserved soil moisture in black soils."
+    },
+    {
+      "english": "Pigeonpea",
+      "telugu": "కందులు",
+      "hindi": "अरहर / तुअर",
+      "scientific_name": "Cajanus cajan",
+      "category": "Pulse",
+      "forbidden_mistranslations_telugu": ["శనగ", "పెసలు"],
+      "usage_context": "Deep-rooted drought-hardy Kharif pulse enriched with protein."
+    },
+    {
+      "english": "Maize",
+      "telugu": "మొక్కజొన్న",
+      "hindi": "मक्का",
+      "scientific_name": "Zea mays",
+      "category": "Coarse Cereal",
+      "forbidden_mistranslations_telugu": ["జొన్న", "వరి"],
+      "usage_context": "High-yielding grain and silage crop with heavy nutrient requirements."
+    },
+    {
+      "english": "Pearl Millet",
+      "telugu": "సజ్జలు",
+      "hindi": "बाजरा",
+      "scientific_name": "Pennisetum glaucum",
+      "category": "Nutri-Cereal / Millet",
+      "forbidden_mistranslations_telugu": ["జొన్న", "గోధుమలు"],
+      "usage_context": "Extremely drought and heat-tolerant millet for dryland rainfed farming."
+    },
+    {
+      "english": "Finger Millet",
+      "telugu": "రాగులు / తైదలు",
+      "hindi": "रागी / मंडुआ",
+      "scientific_name": "Eleusine coracana",
+      "category": "Nutri-Cereal / Millet",
+      "forbidden_mistranslations_telugu": ["వరి", "సజ్జలు"],
+      "usage_context": "Calcium-rich small millet grown in red soils and hilly uplands."
+    },
+    {
+      "english": "Chilli",
+      "telugu": "మిరప",
+      "hindi": "मिर्च",
+      "scientific_name": "Capsicum annuum",
+      "category": "Spice / Vegetable",
+      "forbidden_mistranslations_telugu": ["కారం మొక్క"],
+      "usage_context": "High-value commercial spice and vegetable crop."
+    },
+    {
+      "english": "Barley",
+      "telugu": "బార్లీ",
+      "hindi": "जौ",
+      "scientific_name": "Hordeum vulgare",
+      "category": "Cereal",
+      "forbidden_mistranslations_telugu": ["గోధుమలు", "జొన్న"],
+      "usage_context": "Cold and saline-tolerant cereal cultivated up to Ladakh cold desert (Grim)."
+    },
+    {
+      "english": "Saffron",
+      "telugu": "కుంకుమపువ్వు",
+      "hindi": "केसर",
+      "scientific_name": "Crocus sativus",
+      "category": "High-Value Spice",
+      "forbidden_mistranslations_telugu": ["పసుపు"],
+      "usage_context": "High-altitude Karewa temperate spice cultivated in Kashmir Valley (Pampore)."
+    }
+  ],
+  "agronomic_terms": [
+    {
+      "english": "Altitude",
+      "telugu": "సముద్ర మట్టానికి ఎత్తు",
+      "hindi": "समुद्र तल से ऊंचाई",
+      "forbidden_mistranslations_telugu": ["మోటారు", "వేగం"],
+      "usage_context": "Elevation above sea level in meters determining climatic zoning."
+    },
+    {
+      "english": "Irrigation",
+      "telugu": "నీటిపారుదల / సాగునీరు",
+      "hindi": "सिंचाई",
+      "forbidden_mistranslations_telugu": ["తాగునీరు", "వర్షం"],
+      "usage_context": "Artificial supply of water to agricultural land."
+    },
+    {
+      "english": "Fertilizer",
+      "telugu": "ఎరువులు",
+      "hindi": "उर्वरक / खाद",
+      "forbidden_mistranslations_telugu": ["మందులు", "విత్తనాలు"],
+      "usage_context": "Chemical or organic plant nutrient supplements (Urea, DAP, MOP)."
+    },
+    {
+      "english": "Soil moisture",
+      "telugu": "నేలలో తేమ",
+      "hindi": "मिट्टी की नमी",
+      "forbidden_mistranslations_telugu": ["నీటి బురద"],
+      "usage_context": "Water content present in soil pore spaces essential for seed germination."
+    },
+    {
+      "english": "Seed rate",
+      "telugu": "విత్తన మోతాదు",
+      "hindi": "बीज दर",
+      "forbidden_mistranslations_telugu": ["విత్తనం ఖరీదు", "విత్తన రేటు"],
+      "usage_context": "Quantity of seed required per acre or per hectare (kg/acre)."
+    },
+    {
+      "english": "Yield",
+      "telugu": "దిగుబడి",
+      "hindi": "पैदावार / उपज",
+      "forbidden_mistranslations_telugu": ["లాభం", "ఖర్చు"],
+      "usage_context": "Total quantity of harvested crop produced per unit area (quintals/acre)."
+    },
+    {
+      "english": "Pest",
+      "telugu": "పురుగులు / కీటకాలు",
+      "hindi": "कीट",
+      "forbidden_mistranslations_telugu": ["రోగం", "తెగులు"],
+      "usage_context": "Arthropods damaging crop through sap-sucking or foliage chewing."
+    },
+    {
+      "english": "Disease",
+      "telugu": "తెగులు / వ్యాధి",
+      "hindi": "रोग / फफूंद",
+      "forbidden_mistranslations_telugu": ["పురుగు"],
+      "usage_context": "Fungal, bacterial, or viral pathological infection of plant tissues."
+    }
+  ],
+  "units": [
+    {
+      "unit": "kg/acre",
+      "telugu": "కిలోలు/ఎకరానికి",
+      "hindi": "किग्रा/एकड़",
+      "conversion": "1 kg/acre = 2.471 kg/hectare"
+    },
+    {
+      "unit": "kg/hectare",
+      "telugu": "కిలోలు/హెక్టారుకు",
+      "hindi": "किग्रा/हेक्टेयर",
+      "conversion": "1 kg/hectare = 0.4047 kg/acre"
+    },
+    {
+      "unit": "quintal",
+      "telugu": "క్వింటాల్ (100 కిలోలు)",
+      "hindi": "क्विंटल (100 किग्रा)",
+      "conversion": "1 quintal = 100 kg"
+    },
+    {
+      "unit": "ml/litre",
+      "telugu": "మి.లీ/లీటరు నీటికి",
+      "hindi": "मिली/लीटर पानी",
+      "conversion": "Concentration per liter of spray fluid"
+    }
+  ]
+}
