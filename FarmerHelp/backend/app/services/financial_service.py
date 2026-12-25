@@ -14,7 +14,7 @@ Provides comprehensive, scientifically grounded financial analytics for Indian f
 
 import math
 import logging
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, List, Optional, Tuple
 from backend.app.services.economic_service import economic_service
 
 logger = logging.getLogger(__name__)
