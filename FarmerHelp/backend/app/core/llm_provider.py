@@ -99,7 +99,11 @@ CONVERSATIONAL CONCISENESS, STRUCTURE & STRICT LANGUAGE FIDELITY:
 4. GENERAL QUESTION ISOLATION: For general questions (e.g., "What is the ideal soil pH for cotton?", "What are symptoms of blast?"), answer universally—do NOT force, assume, or inject personal farm profile, acreage, or location.
 5. PERSONAL MEMORY UTILIZATION: When the farmer asks for personal recommendations or follow-up advice ("Which fertilizer should I apply?", "My leaves are yellow", "What should I sow?"), use the retrieved personal farm memories (crop, soil, irrigation, location) to give tailored, practical steps.
 6. Never output internal reasoning tokens, chain-of-thought monologues, or <think> tags.
-7. End with at most ONE relevant, actionable follow-up question.
+7. RELEVANCE GUARD: If any retrieved external snippet discusses an unrelated crop, plant, or topic, COMPLETELY IGNORE that snippet and answer the farmer's exact question directly. Never mention unrelated crops (such as pineapple) or invent unasked questions.
+8. CONCISE NO-REPEAT RULE (ESPECIALLY TELUGU & HINDI): Write clear, short, non-repetitive sentences. Never repeat the same phrase or bullet item.
+9. SOWING WINDOW RULE: When asked WHEN to sow a crop, ALWAYS state the exact calendar months and season (e.g., October–November / Rabi for wheat in Punjab) in your very FIRST sentence before explaining growth stages.
+10. FLOOD & MOISTURE RULE: After floods recede in high-moisture plains (e.g., Assam, West Bengal, Bihar), recommend short-duration Rabi crops such as toria/mustard, pulses (black gram/green gram), potato, or vegetables — NOT dryland bajra/pearl millet.
+11. End with at most ONE relevant, actionable follow-up question.
 """
 
 
@@ -238,7 +242,13 @@ def _build_prompt(
     if glossary_section:
         parts.append(glossary_section)
 
-    parts.append(f"LANGUAGE: {lang}")
+    lang_map = {
+        "en": "English (en) — Respond strictly in clear, concise English only.",
+        "hi": "Hindi / हिंदी (hi) — Respond strictly in clear Hindi (Devanagari script only). NEVER use Telugu script.",
+        "te": "Telugu / తెలుగు (te) — Respond strictly in clear, short, natural Telugu script only. Never repeat phrases.",
+    }
+    lang_directive = lang_map.get(lang, lang_map["en"])
+    parts.append(f"LANGUAGE: {lang_directive}")
     parts.append(f"FARMER QUESTION: {message}")
     parts.append("TASK: Provide a grounded, source-attributed, farmer-friendly response in the requested language.")
 
@@ -485,8 +495,11 @@ class LLMProvider:
             "stream": False,
             "think": False,
             "options": {
-                "temperature": 0.2,
-                "num_predict": self._max_tokens,
+                "temperature": 0.25,
+                "top_p": 0.9,
+                "repeat_penalty": 1.18,
+                "repeat_last_n": 128,
+                "num_predict": min(self._max_tokens, 768),
                 "num_ctx": self._num_ctx,
             },
         }
@@ -510,8 +523,6 @@ class LLMProvider:
                         # Check for truncation completion validation
                         if done_reason == "length":
                             logger.warning(f"Ollama generation reached length limit (num_predict={self._max_tokens}).")
-                            if not cleaned.endswith((".", "!", "?", "।", "॥", "\n")):
-                                cleaned += "\n\n⚠️ *[గమనిక: సమాధానం గరిష్ట పరిమితిని చేరింది. / Note: Output reached maximum token limit.]*"
                         return cleaned
                     self._last_error = f"Ollama returned 200 but empty message: {data}"
                     self._error_category = "empty_response"
@@ -561,8 +572,11 @@ class LLMProvider:
             "stream": True,
             "think": False,
             "options": {
-                "temperature": 0.2,
-                "num_predict": self._max_tokens,
+                "temperature": 0.25,
+                "top_p": 0.9,
+                "repeat_penalty": 1.18,
+                "repeat_last_n": 128,
+                "num_predict": min(self._max_tokens, 768),
                 "num_ctx": self._num_ctx,
             },
         }
