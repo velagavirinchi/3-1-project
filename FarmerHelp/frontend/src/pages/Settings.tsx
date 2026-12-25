@@ -146,7 +146,7 @@ export const Settings: React.FC = () => {
                   type="text"
                   value={inputIp}
                   onChange={(e) => setInputIp(e.target.value)}
-                  placeholder="e.g. 10.229.235.93 or 192.168.1.10"
+                  placeholder="e.g. 10.186.136.151 or 192.168.1.10"
                   className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-xl border border-stone-200 dark:border-slate-700 bg-stone-50 dark:bg-slate-900 font-mono text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
                 />
               </div>

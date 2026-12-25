@@ -1,6 +1,13 @@
-version: '3.8'
-
 services:
+  mongodb:
+    image: mongo:7
+    container_name: krishimitra-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    restart: unless-stopped
+
   backend:
     build:
       context: .
@@ -8,12 +15,19 @@ services:
     container_name: krishimitra-backend
     ports:
       - "8000:8000"
+    depends_on:
+      - mongodb
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     environment:
-      - LLM_PROVIDER=rule_engine
-      - GEMINI_API_KEY=${GEMINI_API_KEY}
-      - OPENAI_API_KEY=${OPENAI_API_KEY}
-      - WEATHER_API_KEY=${WEATHER_API_KEY}
-      - DATABASE_URL=sqlite:///./krishimitra.db
+      - LLM_PROVIDER=${LLM_PROVIDER:-ollama}
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-qwen2.5:3b-instruct-q5_K_M}
+      - OLLAMA_TIMEOUT=${OLLAMA_TIMEOUT:-240}
+      - MONGODB_URI=${MONGODB_URI:-mongodb://mongodb:27017}
+      - MONGODB_DATABASE=${MONGODB_DATABASE:-krishimitra}
+      - DATABASE_URL=${DATABASE_URL:-sqlite:///./krishimitra.db}
+      - WEATHER_API_KEY=${WEATHER_API_KEY:-}
     volumes:
       - ./data:/app/data
       - ./ml/models:/app/ml/models
@@ -30,5 +44,8 @@ services:
     depends_on:
       - backend
     environment:
-      - VITE_API_URL=http://localhost:8000/api
+      - VITE_API_URL=${VITE_API_URL:-/api}
     restart: unless-stopped
+
+volumes:
+  mongodb_data:

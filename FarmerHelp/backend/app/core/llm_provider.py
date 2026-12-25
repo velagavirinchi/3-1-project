@@ -104,8 +104,17 @@ CONVERSATIONAL CONCISENESS, STRUCTURE & STRICT LANGUAGE FIDELITY:
 
 
 def _clean_reasoning_tokens(text: str) -> str:
-    """Remove <think>...</think> reasoning blocks from model output."""
+    """Remove <think>...</think> reasoning blocks, orphan closing </think>, and unclosed <think> tags."""
+    if not text:
+        return ""
+    # Strip complete <think>...</think> blocks
     text = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL)
+    # Strip reasoning emitted before an orphan closing </think> tag
+    if "</think>" in text:
+        text = text.split("</think>")[-1]
+    # Strip any trailing unclosed <think>... block
+    if "<think>" in text:
+        text = text.split("<think>")[0]
     return text.strip()
 
 

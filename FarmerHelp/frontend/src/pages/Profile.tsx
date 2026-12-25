@@ -373,7 +373,7 @@ export const Profile: React.FC = () => {
               type="text"
               value={inputIp}
               onChange={(e) => setInputIp(e.target.value.trim())}
-              placeholder="e.g. 10.229.235.93"
+              placeholder="e.g. 10.186.136.151"
               className="w-full p-2 rounded-xl border border-[#E2ECE6] bg-[#F7FAF7] text-xs font-mono text-[#0D3817] focus:ring-2 focus:ring-[#218838] outline-none"
             />
           </div>
