@@ -25,7 +25,10 @@ export const isCapacitorNative = (): boolean => {
 };
 
 export const getDefaultServerIp = (): string => {
-  return '10.229.235.93';
+  if (typeof window !== 'undefined' && window.location.hostname && window.location.hostname !== 'localhost') {
+    return window.location.hostname;
+  }
+  return '10.186.136.151';
 };
 
 export const getBaseUrl = (): string => {

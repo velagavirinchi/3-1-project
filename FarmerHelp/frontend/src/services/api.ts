@@ -21,7 +21,7 @@ export const getBaseUrl = (): string => {
     return saved.trim().replace(/\/+$/, '');
   }
   if (isCapacitorNative() || window.location.origin === 'http://localhost' || window.location.origin === 'capacitor://localhost') {
-    return 'http://10.229.235.93:8000/api';
+    return 'http://10.186.136.151:8000/api';
   }
   return import.meta.env.VITE_API_URL || '/api';
 };
